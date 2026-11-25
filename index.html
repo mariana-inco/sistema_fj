@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Software FJ</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <p class="marca">Software FJ</p>
+    <h1>Reservas de salas, equipos y asesorías</h1>
+    <p class="nota">Los datos se quedan en esta pestaña. Al cerrarla se pierden. No hay base de datos ni cuentas de usuario.</p>
+    <p class="conteo" id="conteo"></p>
+  </header>
+
+  <main>
+    <p class="aviso" id="aviso" role="status"></p>
+    <div class="barra">
+      <button type="button" id="cargar-ejemplo">Cargar ejemplo</button>
+      <button type="button" id="vaciar" class="secundario">Vaciar sesión</button>
+    </div>
+
+    <div class="rejilla">
+      <section class="tarjeta">
+        <h2>Clientes</h2>
+        <form id="form-cliente" novalidate>
+          <label>Identificador <input id="cliente-id" name="identificador" required maxlength="40" autocomplete="off"></label>
+          <label>Nombre <input id="cliente-nombre" name="nombre" required maxlength="100" autocomplete="name"></label>
+          <label>Correo <input id="cliente-correo" name="correo" type="text" required maxlength="254" autocomplete="email"></label>
+          <label>Teléfono <input id="cliente-telefono" name="telefono" required maxlength="16" inputmode="tel" autocomplete="tel"></label>
+          <button type="submit">Registrar cliente</button>
+        </form>
+        <ul id="lista-clientes"></ul>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Servicios</h2>
+        <form id="form-servicio" novalidate>
+          <label>Tipo
+            <select id="servicio-tipo" name="tipo">
+              <option value="sala">Sala</option>
+              <option value="equipo">Equipo</option>
+              <option value="asesoria">Asesoría</option>
+            </select>
+          </label>
+          <label>Identificador <input id="servicio-id" name="identificador" required maxlength="40" autocomplete="off"></label>
+          <label>Nombre <input id="servicio-nombre" name="nombre" required maxlength="100" autocomplete="off"></label>
+          <label>Tarifa por hora <input id="servicio-tarifa" name="tarifa" required inputmode="decimal" autocomplete="off"></label>
+          <label><span id="etiqueta-detalle">Capacidad de la sala</span> <input id="servicio-detalle" name="detalle" required maxlength="100" autocomplete="off"></label>
+          <button type="submit">Registrar servicio</button>
+        </form>
+        <ul id="lista-servicios"></ul>
+      </section>
+
+      <section class="tarjeta">
+        <h2>Reservas</h2>
+        <form id="form-reserva" novalidate>
+          <label>Identificador <input id="reserva-id" name="identificador" required maxlength="40" autocomplete="off"></label>
+          <label>Id del cliente <input id="reserva-cliente" name="cliente" required maxlength="40" autocomplete="off"></label>
+          <label>Id del servicio <input id="reserva-servicio" name="servicio" required maxlength="40" autocomplete="off"></label>
+          <label>Horas <input id="reserva-horas" name="horas" required inputmode="decimal" autocomplete="off"></label>
+          <label>Impuesto (0 a 1) <input id="reserva-impuesto" name="impuesto" inputmode="decimal" placeholder="vacío = 0" autocomplete="off"></label>
+          <label>Descuento (0 a 1) <input id="reserva-descuento" name="descuento" inputmode="decimal" placeholder="vacío = 0" autocomplete="off"></label>
+          <label>Dato extra <input id="reserva-extra" name="extra" maxlength="120" placeholder="personas, unidades o tema" autocomplete="off"></label>
+          <button type="submit">Crear reserva</button>
+        </form>
+        <div class="estado">
+          <label>Id para cambiar estado <input id="estado-id" maxlength="40" autocomplete="off"></label>
+          <div class="botones">
+            <button type="button" id="btn-confirmar">Confirmar</button>
+            <button type="button" id="btn-cancelar" class="secundario">Cancelar</button>
+            <button type="button" id="btn-procesar" class="secundario">Procesar</button>
+          </div>
+        </div>
+        <ul id="lista-reservas"></ul>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="ui.js"></script>
+</body>
+</html>

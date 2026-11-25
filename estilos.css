@@ -1,0 +1,106 @@
+:root {
+  color: #1e2430;
+  background: #f3efe6;
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+  line-height: 1.45;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 24px 16px 48px;
+}
+
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+
+h1 { font-size: 1.8rem; margin: 0 0 8px; }
+
+h2 { font-size: 1.25rem; margin: 0 0 12px; }
+
+.marca {
+  margin: 0;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: #0f6e6e;
+}
+
+.nota, .conteo { margin: 0; color: #4d5648; }
+
+.conteo { margin-top: 8px; font-size: 0.92rem; }
+
+.aviso {
+  margin: 18px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fffdf8;
+  border: 1px solid #e2d9c8;
+}
+
+.aviso.ok { border-color: #b7d4c0; background: #f3faf5; }
+
+.aviso.error { border-color: #e3b4b4; background: #fdf4f4; color: #8c2f2f; }
+
+.barra, .botones { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.barra { margin: 14px 0 18px; }
+
+button, select, input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 14px;
+  background: #0f6e6e;
+  color: #fffdf8;
+  cursor: pointer;
+}
+
+button.secundario { background: #1e2430; }
+
+button:hover { filter: brightness(1.08); }
+
+.rejilla {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.tarjeta {
+  background: #fffdf8;
+  border: 1px solid #e2d9c8;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+form, .estado { display: grid; gap: 8px; }
+
+label { display: grid; gap: 4px; font-size: 0.92rem; }
+
+input, select {
+  width: 100%;
+  border: 1px solid #d5cbb8;
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+}
+
+ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+
+li {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f7f3ea;
+  overflow-wrap: anywhere;
+}
+
+li.vacio { color: #6b6256; background: transparent; padding-left: 0; }
+
+@media (min-width: 900px) {
+  .rejilla { grid-template-columns: repeat(3, 1fr); align-items: start; }
+}

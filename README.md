@@ -8,6 +8,20 @@ El archivo `registros/sistema_fj.log` solo guarda eventos y errores.
 El cálculo, las validaciones y los estados de la reserva vienen de la Fase 4.
 Esta entrega agrega el menú para usar el sistema sin correr una simulación.
 
+## Página web
+
+`index.html` es la misma operación en el navegador: clientes, servicios y
+reservas. Los datos se quedan en la pestaña. Para verla en esta máquina:
+
+```bash
+python3 -m http.server 43123 --bind 127.0.0.1
+```
+
+Abra `http://127.0.0.1:43123`. El botón **Cargar ejemplo** deja el cliente
+C001, tres servicios y la reserva pendiente R001.
+
+La consola de Python sigue disponible y no comparte datos con la página.
+
 ## Qué se necesita
 
 Python 3. No hay que instalar paquetes.
